@@ -25,15 +25,46 @@
 			<p>Fellow students or anyone whos enthusiastinc of working out.</p>
 			<!-- change this -->
 
-			<h3>Dynamic elements</h3>
-			<p>[Describe dynamic elements provided by Javascript here]</p>
+			implement in IronLog.
+<h3>Dynamic Elements</h3>
+
+<ul>
+    <li>
+        Exercise Library: Dynamically display exercises
+        using search and filtering by muscle group.
+    </li>
+    <li>
+        Workout Builder: Allow users to add and remove
+        exercises from their workout routines.
+    </li>
+    <li>
+        Workout Logger: Allow users to dynamically add
+        sets and record weight and repetitions.
+    </li>
+    <li>
+        Training Volume: Automatically calculate the
+        total training volume of a workout.
+    </li>
+    <li>
+        Workout History: Dynamically display previously
+        completed workouts.
+    </li>
+    <li>
+        Progress Tracking: Allow users to compare their
+        previous workouts and track personal records.
+    </li>
+    <li>
+        Form Validation: Ensure users enter valid
+        workout information before saving.
+    </li>
+</ul>
 			<!-- change this -->
 
 			<hr />
 			<h2>Branding</h2>
 			<h3>Website Logo</h3>
 			<!-- Replace this with some sort of logo for your site.  A logo can be as simple as the name of your site in a nice font :) -->
-			<img src="#" alt="Logo image" />
+			<img src="images/iron_log_logo.png" alt="Logo image" />
 			<hr />
 			<h2>Style Guide</h2>
 
@@ -58,10 +89,10 @@
 					</tr>
 					<!-- Replace the numbers in the boxes below with your hex color codes. Then switch to the site-plan.css file and change your colors there as well. -->
 					<tr>
-						<td class="primary">[#396E94]</td>
+						<td class="primary">FFFFFF</td>
 						<td class="secondary">[#E7C24F]</td>
-						<td class="accent1">[#A43312]</td>
-						<td class="accent2"></td>
+						<td class="accent1">003459</td>
+						<td class="accent2">00171F</td>
 					</tr>
 				</tbody>
 			</table>
@@ -70,15 +101,234 @@
 
 			<h3>Pseudocode for your project</h3>
 
-			<p>
-				Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-				tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-				veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-				commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-				velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-				occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-				mollit anim id est laborum.
-			</p>
+
+<h3>Pseudocode for your project</h3>
+
+<ul>
+    <li>Home Page
+        <ul>
+            <li>Display logo and navigation</li>
+            <li>Display instructions</li>
+            <li>Display information about the application</li>
+            <li>Display button to create a routine</li>
+            <li>Display GitHub and social links</li>
+        </ul>
+    </li>
+
+    <li>Workout Builder Page (Routine Page)
+        <ul>
+            <li>Display existing routines
+                <ul>
+                    <li>Retrieve saved routines</li>
+                    <li>Display routines if there are any</li>
+                    <li>Otherwise, display "No routines created"</li>
+                </ul>
+            </li>
+
+            <li>Create routine
+                <ul>
+                    <li>Get routine name from user input</li>
+                    <li>Validate routine name</li>
+                    <li>Create new routine</li>
+                    <li>Save routine</li>
+                    <li>Update routine page</li>
+                </ul>
+            </li>
+
+            <li>Exercise search
+                <ul>
+                    <li>When the user enters a search query</li>
+                    <li>Get the search input</li>
+                    <li>Convert search input to lowercase</li>
+                    <li>Filter exercises to match query</li>
+                    <li>Display matching exercises</li>
+                    <li>If no exercises match, display a message</li>
+                </ul>
+            </li>
+
+            <li>Add exercise to a routine
+                <ul>
+                    <li>Click button to add exercise</li>
+                    <li>Get exercise ID, name, and category</li>
+                    <li>Get selected routine ID</li>
+                    <li>Send API request to backend</li>
+                    <li>Save exercise to routine</li>
+                    <li>Receive API response</li>
+                    <li>Update routine page</li>
+                </ul>
+            </li>
+
+            <li>Remove exercise from routine
+                <ul>
+                    <li>Click remove button</li>
+                    <li>Get exercise ID</li>
+                    <li>Remove exercise from selected routine</li>
+                    <li>Save changes</li>
+                    <li>Update routine page</li>
+                </ul>
+            </li>
+
+            <li>Delete routine
+                <ul>
+                    <li>Click delete button</li>
+                    <li>Ask user to confirm deletion</li>
+                    <li>Delete selected routine</li>
+                    <li>Update routine page</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+
+    <li>Workout Page
+        <ul>
+            <li>Display current selected routine
+                <ul>
+                    <li>Get selected routine</li>
+                    <li>Retrieve exercises associated with routine</li>
+                    <li>Display routine name</li>
+                    <li>Display exercises</li>
+                </ul>
+            </li>
+
+            <li>Start workout
+                <ul>
+                    <li>Click start workout button</li>
+                    <li>Get current date and time</li>
+                    <li>Start workout timer</li>
+                    <li>Display elapsed time</li>
+                    <li>Enable workout logging</li>
+                </ul>
+            </li>
+
+            <li>Log exercise
+                <ul>
+                    <li>Select exercise</li>
+                    <li>Enter weight</li>
+                    <li>Enter number of repetitions</li>
+                    <li>Click add set button</li>
+                    <li>Store weight and repetitions</li>
+                    <li>Display completed set</li>
+                </ul>
+            </li>
+
+            <li>Remove set
+                <ul>
+                    <li>Click remove set button</li>
+                    <li>Remove selected set</li>
+                    <li>Update exercise display</li>
+                </ul>
+            </li>
+
+            <li>Complete exercise
+                <ul>
+                    <li>Click complete exercise button</li>
+                    <li>Mark exercise as completed</li>
+                    <li>Update workout progress</li>
+                </ul>
+            </li>
+
+            <li>End workout
+                <ul>
+                    <li>Click end workout button</li>
+                    <li>Stop workout timer</li>
+                    <li>Get workout end time</li>
+                    <li>Calculate total workout duration</li>
+                    <li>Calculate total completed sets</li>
+                    <li>Calculate total workout volume</li>
+                    <li>Save workout data</li>
+                    <li>Display workout summary</li>
+                    <li>Redirect user to progress page</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+
+    <li>Progress Page
+        <ul>
+            <li>Display workout history
+                <ul>
+                    <li>Retrieve completed workouts</li>
+                    <li>Sort workouts by date</li>
+                    <li>Display workout name, date, and duration</li>
+                </ul>
+            </li>
+
+            <li>View previous workout
+                <ul>
+                    <li>Select workout from history</li>
+                    <li>Display exercises</li>
+                    <li>Display sets, repetitions, and weights</li>
+                </ul>
+            </li>
+
+            <li>Track exercise progress
+                <ul>
+                    <li>Select exercise from dropdown</li>
+                    <li>Retrieve exercise history</li>
+                    <li>Compare previous workout performance</li>
+                    <li>Display weight progression</li>
+                    <li>Display personal records</li>
+                </ul>
+            </li>
+
+            <li>Display workout statistics
+                <ul>
+                    <li>Calculate total completed workouts</li>
+                    <li>Calculate total workout duration</li>
+                    <li>Calculate total workout volume</li>
+                    <li>Display statistics</li>
+                </ul>
+            </li>
+
+            <li>Filter workout history
+                <ul>
+                    <li>Select date range</li>
+                    <li>Filter workouts by selected dates</li>
+                    <li>Update displayed workout history</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+
+    <li>About Page
+        <ul>
+            <li>Display information about the application</li>
+            <li>Explain the purpose of the workout tracker</li>
+            <li>Display information about the developer</li>
+            <li>Display technologies used</li>
+            <li>Display GitHub repository link</li>
+            <li>Display social links</li>
+        </ul>
+    </li>
+
+    <li>Global Functionality
+        <ul>
+            <li>Navigation
+                <ul>
+                    <li>Listen for navigation link clicks</li>
+                    <li>Navigate to selected page</li>
+                </ul>
+            </li>
+
+            <li>Responsive navigation
+                <ul>
+                    <li>Listen for hamburger menu click</li>
+                    <li>Toggle navigation menu</li>
+                </ul>
+            </li>
+
+            <li>Error handling
+                <ul>
+                    <li>If API request fails, display error message</li>
+                    <li>If user enters invalid data, display validation message</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+</ul>
+
+
+			
 
 			<h3>Wireframes</h3>
 			<p>
@@ -86,19 +336,19 @@
 				here. 
 			</p>
 
-			<h3>Landing page</h3>
-			<p>
-				[Any additional details about home that the wireframe does not make
-				clear]
-			</p>
-			<img src="#" alt="home page wireframe" />
+			<h3>Landing page/home page</h3>
+			<img src="images/Minimal Workout Tracker Wireframe.png	" alt="">
+		
 
-			<h3>[Page 2 if needed]</h3>
-			<p>
-				[Any additional details about page 2 that the wireframe does not make
-				clear]
-			</p>
-			<img src="#" alt="page 2 wireframe" />
+			<h3>progress</h3>
+			
+			<img src="images/Workout Tracker Progress Dashboard.png" alt="page 2 wireframe" />
+
+			<h3>workout builder</h3>
+			<img src="images/Workout Builder Modal Wireframes.png" alt="">
+
+			<h3>about page</h3>
+			<img src="images/Workout Tracker About Page.png" alt="">
 		</main>
 	</body>
 </html>
