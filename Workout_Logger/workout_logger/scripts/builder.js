@@ -3,8 +3,10 @@ let allExercises = [];
 let editingRoutineId = null;
 let selectedExercise = null;
 let allRoutineExercises = [];
+
 const exerciseDialog = document.querySelector("#exercise-dialog");
 const exerciseForm = document.querySelector("#exercise-form");
+
 const API_URL = "https://workout-tracker-api-y75x.onrender.com";
 
 function getExercises() {
@@ -13,13 +15,11 @@ function getExercises() {
         .then(exercises => {
             allExercises = exercises;
             displayExercises(exercises);
-            displayRoutines(allRoutines);
         })
         .catch(error => {
             console.error(error);
         });
 }
-
 
 function openExerciseDialog(exercise) {
     if (allRoutines.length === 0) {
@@ -57,7 +57,7 @@ function displayExercises(exercises) {
 
     exerciseList.innerHTML = "";
 
-      if (exercises.length === 0) {
+    if (exercises.length === 0) {
         exerciseList.textContent = "No exercises found.";
         return;
     }
@@ -87,29 +87,25 @@ function displayExercises(exercises) {
     });
 }
 
-
-
 function getMuscleGroups() {
     fetch(`${API_URL}/muscle_groups`)
-    .then(response => response.json())
-    .then(groups => {
-        const select = document.querySelector("#muscle-group");
-        groups.forEach(group=>{
-            const option = document.createElement("option");
-            
-            option.value = group.id;
-            option.textContent = group.name;
-            select.appendChild(option);
+        .then(response => response.json())
+        .then(groups => {
+            const select = document.querySelector("#muscle-group");
 
+            groups.forEach(group => {
+                const option = document.createElement("option");
+
+                option.value = group.id;
+                option.textContent = group.name;
+
+                select.appendChild(option);
+            });
+        })
+        .catch(error => {
+            console.log(error);
         });
-    })
-    .catch(error=> {
-        console.log(error);
-    });
 }
-
-
-
 
 function filterExercises() {
     const search = document.querySelector("#search").value.toLowerCase();
@@ -118,10 +114,11 @@ function filterExercises() {
     const filtered_exercises = allExercises.filter(exercise => {
         const matches_search = exercise.name.toLowerCase().includes(search);
 
-        const matches_group = muscleGroup === "" || String(exercise.muscle_group.id) === muscleGroup
+        const matches_group = muscleGroup === "" ||
+            String(exercise.muscle_group.id) === muscleGroup;
 
         return matches_search && matches_group;
-    })
+    });
 
     displayExercises(filtered_exercises);
 }
@@ -132,8 +129,9 @@ document.querySelector("#muscle-group").addEventListener("change", filterExercis
 
 
 const routineDialog = document.querySelector("#routine-dialog");
+const routineForm = document.querySelector("#routine-form");
 
-document.querySelector("#create-routine").addEventListener("click", ()=> {
+document.querySelector("#create-routine").addEventListener("click", () => {
     editingRoutineId = null;
 
     routineForm.reset();
@@ -141,31 +139,42 @@ document.querySelector("#create-routine").addEventListener("click", ()=> {
     document.querySelector("#routine-title").textContent = "Create Routine";
 
     routineDialog.showModal();
-})
+});
 
 document.querySelector("#cancel-routine").addEventListener("click", () => {
     routineDialog.close();
 });
 
 
-const routineForm = document.querySelector("#routine-form");
-
-
 function getRoutines() {
-    fetch(`${API_URL}/routines`)
-        .then(res => res.json())
+    return fetch(`${API_URL}/routines`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Unable to load routines");
+            }
+
+            return response.json();
+        })
         .then(routines => {
-            allRoutines = routines;
-            displayRoutines(routines);
+            const requests = routines.map(routine => {
+                return getRoutineExercises(routine.id);
+            });
+
+            return Promise.all(requests).then(results => {
+                allRoutines = routines;
+                allRoutineExercises = results.flat();
+
+                displayRoutines(allRoutines);
+            });
         })
         .catch(error => {
-            console.log(error);
+            console.error(error);
         });
 }
 
-
 function displayRoutines(routines) {
     const routineList = document.querySelector("#routine-list");
+
     routineList.innerHTML = "";
 
     if (routines.length === 0) {
@@ -189,16 +198,25 @@ function displayRoutines(routines) {
         routineExercises.sort((a, b) => a.position - b.position);
 
         routineExercises.forEach(item => {
-            const exercise = allExercises.find(exercise => {
-            return exercise.id === item.exercise_id;
-        });
+            const exercise = item.exercise;
 
-        if (exercise) {
-            const li = document.createElement("li");
+            if (exercise) {
+                const li = document.createElement("li");
 
-            li.textContent = `${exercise.name} - ${item.target_sets} x ${item.target_reps}`;
+                const details = document.createElement("span");
+                details.textContent = `${exercise.name} - ${item.target_sets} x ${item.target_reps}`;
 
-            exerciseList.appendChild(li);
+                const removeExercise = document.createElement("button");
+                removeExercise.textContent = "Remove";
+
+                removeExercise.addEventListener("click", () => {
+                    deleteRoutineExercise(routine.id, item.id);
+                });
+
+                li.appendChild(details);
+                li.appendChild(removeExercise);
+
+                exerciseList.appendChild(li);
             }
         });
 
@@ -230,7 +248,6 @@ function displayRoutines(routines) {
     });
 }
 
-
 function createRoutine(name) {
     fetch(`${API_URL}/routines`, {
         method: "POST",
@@ -253,6 +270,7 @@ function createRoutine(name) {
     .then(routine => {
         routineDialog.close();
         routineForm.reset();
+
         getRoutines();
     })
     .catch(error => {
@@ -283,9 +301,9 @@ function deleteRoutine(id) {
 }
 
 function editRoutine(routine) {
-    editingRoutineId = routine.id
+    editingRoutineId = routine.id;
 
-    document.querySelector("#routine-title").textContent = "Edit Routine"
+    document.querySelector("#routine-title").textContent = "Edit Routine";
     document.querySelector("#routine-name").value = routine.name;
 
     routineDialog.showModal();
@@ -320,7 +338,6 @@ function updateRoutine(id, name) {
     });
 }
 
-
 routineForm.addEventListener("submit", event => {
     event.preventDefault();
 
@@ -337,8 +354,9 @@ routineForm.addEventListener("submit", event => {
     }
 });
 
-function getRoutineExercises() {
-    return fetch(`${API_URL}/routine_exercises`)
+
+function getRoutineExercises(routineId) {
+    return fetch(`${API_URL}/routines/${routineId}`)
         .then(response => {
             if (!response.ok) {
                 throw new Error("Unable to load routine exercises");
@@ -346,9 +364,8 @@ function getRoutineExercises() {
 
             return response.json();
         })
-        .then(exercises => {
-            allRoutineExercises = exercises;
-            displayRoutines(allRoutines);
+        .then(routine => {
+            return routine.routine_exercises;
         });
 }
 
@@ -367,19 +384,21 @@ function addExerciseToRoutine(routineId, sets, reps) {
         return exercise.routine_id === routineId;
     });
 
-    const position = Math.max(
-        0,
-        ...exercises.map(exercise => exercise.position || 0)
-    ) + 1;
+    let position = 1;
 
-    fetch(`${API_URL}/routine_exercises`, {
+    exercises.forEach(exercise => {
+        if (exercise.position >= position) {
+            position = exercise.position + 1;
+        }
+    });
+
+    fetch(`${API_URL}/routines/${routineId}/routine_exercises`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
             routine_exercise: {
-                routine_id: routineId,
                 exercise_id: selectedExercise.id,
                 target_sets: sets,
                 target_reps: reps,
@@ -395,18 +414,32 @@ function addExerciseToRoutine(routineId, sets, reps) {
         exerciseDialog.close();
         exerciseForm.reset();
 
-        return getRoutineExercises();
+        return getRoutines();
     })
     .catch(error => {
         console.error(error);
-        alert("Unable to save or refresh routine exercises.");
+        alert("Unable to add exercise.");
     });
 }
+
+function deleteRoutineExercise(routineId, id) {
+    fetch(`${API_URL}/routines/${routineId}/routine_exercises/${id}`, {
+        method: "DELETE"
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Failed to remove exercise");
+        }
+
+        return getRoutines();
+    })
+    .catch(error => {
+        console.error(error);
+        alert("Unable to remove exercise.");
+    });
+}
+
 
 getExercises();
 getMuscleGroups();
 getRoutines();
-
-getRoutineExercises().catch(error => {
-    console.error(error);
-});

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Log | Workout</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/workout.css">
+    <script src="scripts/main.js"></script>
+    <script src="scripts/workout.js" defer></script>
+</head>
+<body>
+    <header>
+        <a href="index.html">Iron Log</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="builder.html">Workout Builder</a>
+            <a href="workout.html" aria-current="page">Workout</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main class="workout">
+        <section class="workout-heading">
+            <h1>Active Workout</h1>
+            <p>Log your sets, reps, and weight.</p>
+        </section>
+
+        <p id="status" role="status"></p>
+
+        <section id="workout-selection">
+            <h2>Select a Routine</h2>
+
+            <label for="routine">Routine</label>
+            <select id="routine">
+                <option value="">Select a routine</option>
+            </select>
+
+            <button id="start-workout">Start Workout</button>
+        </section>
+
+        <section id="active-workout" hidden>
+            <div class="workout-info">
+                <div>
+                    <h2 id="routine-name"></h2>
+                    <p>Duration: <span id="timer">00:00:00</span></p>
+                </div>
+
+                <button id="finish-workout">Finish Workout</button>
+            </div>
+
+            <div id="workout-exercises"></div>
+
+            <button id="cancel-workout">Cancel Workout</button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; <span id="year">2026</span> Iron Log</p>
+
+        <nav aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="builder.html">Workout Builder</a>
+            <a href="workout.html">Workout</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <p id="last-modified"></p>
+    </footer>
+</body>
+</html>
