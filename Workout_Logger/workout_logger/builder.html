@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Log | Workout builder</title>
+</head>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/builder.css">
+    <script src="scripts/main.js" defer></script>
+    <script src="scripts/builder.js" defer></script>
+<body>
+     <header>
+        <a href="index.html">Iron Log</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="builder.html" aria-current="page">Workout Builder</a>
+            <a href="workout.html">Workout</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </nav>
+
+    </header>
+
+        <main class="builder">
+            <h1>Workout Builder</h1>
+            <p>Create and manage your workout routines.</p>
+
+            <p id="status" role="status"></p>
+
+            <section class="routines">
+                <h2>my routines</h2>
+                <button id="create-routine">Create Routine</button>
+
+                <div id="routine-list"></div>
+
+            </section>
+
+
+            <section class="exercises">
+                <h2>Exercise library</h2>
+                <div class="filters">
+                <label for="search">Search Exercises</label>
+                <input type="search" id="search">
+
+                <label for="muscle-group">Muscle Group</label>
+                <select id="muscle-group">
+                    <option value="">All Muscle Groups</option>
+                </select>
+
+            </div>
+
+                <div id="exercise-list"></div>
+
+            </section>
+
+            <dialog id="routine-dialog" aria-labelledby="routine-title">
+            <h2 id="routine-title">Create Routine</h2>
+
+            <form id="routine-form">
+                <label for="routine-name">Routine Name</label>
+                <input type="text" id="routine-name" required>
+
+                <button type="submit">Save Routine</button>
+                <button type="button" id="cancel-routine">Cancel</button>
+            </form>
+            </dialog>
+
+        <dialog id="exercise-dialog" aria-labelledby="exercise-title">
+            <h2 id="exercise-title">Add Exercise</h2>
+
+            <p id="selected-exercise"></p>
+
+            <form id="exercise-form">
+                <label for="routine">Routine</label>
+                <select id="routine" required></select>
+
+                <label for="sets">Sets</label>
+                <input type="number" id="sets" min="1" value="3" required>
+
+                <label for="reps">Reps</label>
+                <input type="number" id="reps" min="1" value="10" required>
+
+                <button type="submit">Add Exercise</button>
+                <button type="button" id="cancel-exercise">Cancel</button>
+            </form>
+        </dialog>
+
+
+
+
+
+
+
+        </main>
+
+        <footer class="footer">
+        <p>&copy; <span id="year">2026</span> Iron Log</p>
+
+        <nav aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="builder.html">Workout Builder</a>
+            <a href="workout.html">Workout</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <p id="last-modified"></p>
+    </footer>
+    
+</body>
+</html>
